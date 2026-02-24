@@ -1,26 +1,154 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display+SC:wght@400;700;900&display=swap');
 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Variables ── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cream: #F6F1E8;
+  --ivory: #EFE7D8;
+  --gold: #C6A14A;
+  --gold-dark: #A8893A;
+  --gold-light: #D4B565;
+  --charcoal: #1C1A18;
+  --text-dark: #2A2A2A;
+  --text-light: #6B6560;
+  --warm-brown: #8B7D6B;
+  --sage-green: #B7C2B5;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ── Base Styles ── */
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--cream);
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Playfair Display SC', serif;
+  }
+
+  ::selection {
+    background-color: rgba(198, 161, 74, 0.2);
+    color: var(--charcoal);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--warm-brown);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+/* ── Component Styles ── */
+@layer components {
+
+  /* Primary Button — Solid Antique Gold */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-kesari-gold text-white font-inter font-medium px-8 py-3.5 rounded-full transition-all duration-300 ease-out hover:bg-gold-dark hover:shadow-luxury-gold active:scale-[0.98];
+    letter-spacing: 0.05em;
+  }
+
+  /* Secondary Button — Outlined Gold */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-transparent text-kesari-gold font-inter font-medium px-8 py-3.5 rounded-full border border-kesari-gold/40 transition-all duration-300 ease-out hover:bg-kesari-gold/5 hover:border-kesari-gold;
+    letter-spacing: 0.05em;
+  }
+
+  /* Dark Button — Royal Charcoal */
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 bg-charcoal text-white font-inter font-medium px-8 py-3.5 rounded-full transition-all duration-300 ease-out hover:bg-text-dark hover:shadow-luxury active:scale-[0.98];
+    letter-spacing: 0.05em;
+  }
+
+  /* Product Card Hover Effect */
+  .product-card {
+    @apply transition-all duration-500 ease-out;
+  }
+
+  .product-card:hover {
+    @apply shadow-luxury-gold;
+    border-color: rgba(198, 161, 74, 0.3);
+  }
+
+  .product-card:hover .product-image {
+    transform: scale(1.05);
+  }
+
+  /* Gold accent line */
+  .gold-divider {
+    @apply w-16 h-[2px] bg-kesari-gold/50;
+  }
+
+  /* Luxury label */
+  .luxury-label {
+    @apply text-[11px] font-inter font-medium uppercase;
+    letter-spacing: 0.15em;
+  }
+}
+
+/* ── Utility Styles ── */
+@layer utilities {
+
+  /* Subtle fade-in animation delay classes */
+  .delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .delay-500 {
+    animation-delay: 500ms;
+  }
+
+  /* Glass effect */
+  .glass {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(246, 241, 232, 0.85);
+  }
+
+  /* Dark glass effect */
+  .glass-dark {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(28, 26, 24, 0.75);
+  }
 }

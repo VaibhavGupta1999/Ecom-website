@@ -1,0 +1,253 @@
+================================================================================
+                    MURLI JEWELRY E-COMMERCE - TECHNICAL DOCUMENTATION
+================================================================================
+
+PROJECT OVERVIEW
+--------------------------------------------------------------------------------
+MURLI is a premium handcrafted jewelry e-commerce website featuring a soft 
+floral Indian heritage design aesthetic. The site showcases earrings with a 
+beautiful cream/gold color palette inspired by traditional Indian aesthetics.
+
+Tagline: "That Reaches to Every Soul" | "Jewelry That Speaks to Your Heart"
+
+
+================================================================================
+                                TECH STACK
+================================================================================
+
+FRAMEWORK & LIBRARIES
+---------------------
+• Next.js 16.1.0 (App Router)     - React framework with server-side rendering
+• React 19.2.3                     - UI library
+• Tailwind CSS 3.4.19             - Utility-first CSS framework
+• Lucide React 0.562.0            - Icon library
+• PostCSS 8.5.6                   - CSS processing
+• Autoprefixer 10.4.23            - Vendor prefix automation
+
+FONTS (Google Fonts)
+--------------------
+• Playfair Display (serif)        - Used for headings (h1-h6)
+• Inter (sans-serif)              - Used for body text
+
+
+================================================================================
+                              COLOR PALETTE
+================================================================================
+
+| Color Name    | Hex Code  | CSS Variable      | Usage                        |
+|---------------|-----------|-------------------|------------------------------|
+| Cream         | #FDF8F3   | --cream           | Primary background           |
+| Ivory         | #FFFEF9   | --ivory           | Card backgrounds             |
+| Kesari Gold   | #D4A853   | --kesari-gold     | Primary accent, buttons      |
+| Gold Dark     | #B8860B   | --gold-dark       | Button gradients, hover      |
+| Floral Orange | #E8A87C   | --floral-orange   | Decorative accents           |
+| Sage Green    | #8FAE8B   | --sage-green      | Success states, badges       |
+| Teal          | #5F8A8B   | --teal            | Secondary accent             |
+| Warm Brown    | #8B7355   | --warm-brown      | Borders, shadows             |
+| Text Dark     | #4A3728   | --text-dark       | Primary text                 |
+| Text Light    | #7A6B5E   | --text-light      | Secondary text               |
+
+
+================================================================================
+                            PROJECT STRUCTURE
+================================================================================
+
+murli/
+├── public/
+│   ├── images/                    # Product images (EMPTY - needs images!)
+│   ├── logo.png                   # MURLI brand logo (403KB)
+│   └── *.svg                      # Various SVG icons
+│
+├── src/
+│   ├── app/                       # Next.js App Router pages
+│   │   ├── layout.js              # Root layout with metadata
+│   │   ├── page.js                # Home page
+│   │   ├── globals.css            # Global styles & animations
+│   │   ├── about/                 # About page
+│   │   ├── contact/               # Contact page
+│   │   ├── earrings/              # Product collection & detail pages
+│   │   ├── checkout/              # Cart & checkout pages
+│   │   ├── admin/                 # Admin dashboard
+│   │   └── api/                   # API routes
+│   │
+│   ├── components/                # Reusable React components
+│   │   ├── Navbar.jsx             # Navigation with cart count
+│   │   ├── Footer.jsx             # Site footer
+│   │   ├── ProductCard.jsx        # Product display card
+│   │   ├── Chatbot.jsx            # AI customer assistant
+│   │   └── FloralDecoration.jsx   # Decorative SVG elements
+│   │
+│   ├── context/
+│   │   └── CartContext.jsx        # Shopping cart state management
+│   │
+│   └── data/
+│       └── products.json          # Product catalog (8 earrings)
+│
+├── tailwind.config.js             # Custom Tailwind configuration
+├── next.config.mjs                # Next.js configuration
+└── package.json                   # Dependencies & scripts
+
+
+================================================================================
+                           HOW THE CODE WORKS
+================================================================================
+
+1. APPLICATION BOOTSTRAP (layout.js)
+------------------------------------
+   - Sets page metadata (title, description, Open Graph)
+   - Imports globals.css for Tailwind & custom styles
+   - Wraps all pages in html/body with cream background
+   - Sets favicon
+
+2. HOME PAGE (page.js)
+----------------------
+   a) Uses 'use client' directive for client-side interactivity
+   b) Imports all major components: Navbar, Footer, ProductCard, Chatbot
+   c) Loads featured products from products.json (first 4 items)
+   d) Renders sections:
+      • Hero Section - Full-screen with animated floral decorations
+      • Featured Products - 4-column product grid
+      • Why Choose MURLI - 4 feature cards with icons
+      • Instagram Gallery - 6 placeholder emoji cards
+      • Newsletter - Email subscription form
+      • Footer & Chatbot widget
+
+3. NAVIGATION (Navbar.jsx)
+--------------------------
+   a) Fixed navbar with scroll-triggered transparency change
+   b) Reads cart from localStorage ('murli-cart' key)
+   c) Desktop: Split navigation (Home/Earrings | Logo | About/Contact/Cart)
+   d) Mobile: Hamburger menu with slide-down overlay
+   e) Cart badge shows item count
+
+4. STATE MANAGEMENT
+-------------------
+   • Cart: Uses localStorage for persistence
+   • Products: Static JSON file (no database)
+   • UI State: React useState/useEffect hooks
+
+5. STYLING SYSTEM
+-----------------
+   a) Tailwind CSS with custom configuration:
+      • Custom colors matching brand palette
+      • Custom fonts (Playfair, Inter)
+      • Custom animations (fadeIn, fadeInUp, float, pulseSoft)
+      • Custom shadows (soft, soft-lg, gold)
+   
+   b) globals.css adds:
+      • CSS variables for colors
+      • Custom scrollbar styling
+      • Button component classes (.btn-primary, .btn-secondary)
+      • Product card hover effects
+      • Image zoom effects
+      • Animation delay utilities
+
+6. PRODUCT DATA (products.json)
+-------------------------------
+   8 earring products with:
+   • id, name, price (INR)
+   • description, category, occasion
+   • material, care instructions
+   • image path, isNew, isBestseller, inStock flags
+   
+   Categories: Daily Wear, Festive, Bridal
+   Price range: ₹599 - ₹3,499
+
+
+================================================================================
+                              PAGE ROUTES
+================================================================================
+
+| Route                | Component              | Description                  |
+|----------------------|------------------------|------------------------------|
+| /                    | page.js                | Home page                    |
+| /earrings            | earrings/page.js       | Product collection           |
+| /earrings/[id]       | earrings/[id]/page.js  | Product detail               |
+| /checkout            | checkout/page.js       | Cart & shipping form         |
+| /checkout/success    | checkout/success/      | Order confirmation           |
+| /about               | about/page.js          | Brand story                  |
+| /contact             | contact/page.js        | Contact form                 |
+| /admin               | admin/page.js          | Admin dashboard              |
+| /admin/upload        | admin/upload/page.js   | Product management           |
+
+
+================================================================================
+                         ANIMATIONS & EFFECTS
+================================================================================
+
+KEYFRAME ANIMATIONS
+-------------------
+• fadeIn        - Opacity 0→1 (0.8s ease-out)
+• fadeInUp      - Opacity 0→1 + translateY 30px→0 (0.8s ease-out)
+• float         - translateY 0→-10px→0 (3s infinite)
+• pulseSoft     - Opacity 1→0.7→1 (2s infinite)
+
+HOVER EFFECTS
+-------------
+• Product cards: -translateY-2, enhanced shadow
+• Product images: scale 1.05 on card hover
+• Buttons: shadow + scale 1.05
+• Navigation links: color transition to kesari-gold
+
+SCROLL EFFECTS
+--------------
+• Navbar: Becomes semi-transparent with backdrop blur on scroll
+• Hero content: Fade-in on page load using isVisible state
+
+
+================================================================================
+                           RESOLVED ISSUES (Fixed Dec 30, 2024)
+================================================================================
+
+1. PRODUCT IMAGES - FIXED ✓
+   - All 8 product images now exist in public/images/
+   - Images are AI-generated, high-quality jewelry product photos
+   - Files: earring-1.jpg through earring-8.jpg
+
+2. LOGO DISPLAY - FIXED ✓
+   - Logo now uses responsive Tailwind classes: h-16 md:h-20
+   - Height: 64px on mobile, 80px on desktop
+   - Added drop-shadow for better visibility
+
+3. NO DATABASE (Still Pending)
+   - Products are stored in static JSON
+   - Cart uses localStorage (client-side only)
+   - No user authentication
+
+
+================================================================================
+                      DEVELOPMENT COMMANDS
+================================================================================
+
+npm install          # Install dependencies
+npm run dev          # Start development server (http://localhost:3000)
+npm run build        # Build for production
+npm start            # Start production server
+npm run lint         # Run ESLint
+
+
+================================================================================
+                         FUTURE ENHANCEMENTS
+================================================================================
+
+• Database integration (MongoDB/PostgreSQL)
+• User authentication
+• Wishlist functionality
+• Order tracking
+• Payment gateway (Razorpay/Stripe)
+• AI-powered recommendations
+• Inventory management
+• Email notifications
+
+
+================================================================================
+                          CONTACT & SOCIAL
+================================================================================
+
+Instagram: @murlijewelry (placeholder)
+Website: http://localhost:3000 (development)
+
+
+================================================================================
+                      END OF TECHNICAL DOCUMENTATION
+================================================================================
